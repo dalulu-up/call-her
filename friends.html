@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>别走散 — 让友谊自然生长</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;background:#faf7f2;color:#2c2c2c;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+.header{text-align:center;padding:48px 24px 28px;background:linear-gradient(180deg,#faf7f2,#f2ece2)}
+.header h1{font-size:38px;font-weight:800;color:#3d3d3d;letter-spacing:4px;margin-bottom:6px}
+.header p{font-size:14px;color:#999;letter-spacing:1px}
+.container{max-width:480px;margin:0 auto;padding:0 20px 80px}
+.card{background:#fff;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.page{display:block}
+.hide{display:none}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #e0d8cc;border-radius:10px;font-size:15px;font-family:inherit;background:#fefcf9;outline:none;margin-bottom:16px;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:#7a9a8e}
+label{display:block;font-size:13px;font-weight:600;color:#666;margin-bottom:5px}
+.hint{font-size:12px;color:#b8b0a4;margin:-12px 0 14px;line-height:1.5}
+textarea{min-height:56px;resize:vertical}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;text-align:center;font-family:inherit;margin-top:10px;transition:all .2s}
+.btn-pri{background:#5b7a6e;color:#fff}
+.btn-pri:hover{background:#4d6b5f}
+.btn-sec{background:#e8e0d4;color:#5b4a3a}
+.btn-sec:hover{background:#ddd5c7}
+.btn-out{background:transparent;border:1.5px solid #d0c8bc;color:#6a5a4a}
+.btn-out:hover{background:#f5efe6}
+.btn-pri:disabled,.btn-sec:disabled{opacity:.5;cursor:default}
+.btn-sm{padding:10px 18px;font-size:14px;display:inline-block;width:auto;margin-top:0}
+h2{font-size:18px;color:#3d3d3d;margin-bottom:16px}
+
+/* Friend list */
+.f-item{display:flex;align-items:center;padding:16px 0;border-bottom:1px solid #f0ece6;cursor:pointer;transition:background .15s;position:relative}
+.f-item:hover{background:#faf7f2;margin:0 -8px;padding:16px 8px;border-radius:12px}
+.f-item:last-child{border-bottom:none}
+.f-av{width:44px;height:44px;border-radius:50%;background:#e8e0d4;display:flex;align-items:center;justify-content:center;font-size:18px;color:#8a7a6a;margin-right:14px;flex-shrink:0}
+.f-info{flex:1;min-width:0}
+.f-name{font-size:16px;font-weight:600;color:#3d3d3d}
+.f-meta{font-size:13px;color:#aaa;margin-top:2px}
+.f-st{font-size:12px;padding:4px 10px;border-radius:20px;flex-shrink:0;margin-left:8px}
+.f-actions{display:flex;gap:6px;flex-shrink:0;margin-left:8px}
+.st-ok{background:#e8f5e9;color:#4caf50}
+.st-warn{background:#fff3e0;color:#e67e22}
+.st-bad{background:#fbe9e7;color:#c0392b}
+.st-new{background:#f0ece6;color:#999}
+.growth{font-size:12px;color:#8a7a6a;margin-left:4px}
+.tag-remind{font-size:11px;background:#fef3e2;color:#c97d3a;padding:3px 10px;border-radius:20px;white-space:nowrap;cursor:pointer;transition:background .2s}
+.tag-remind:hover{background:#fde8cc}
+
+.empty-state{text-align:center;padding:48px 20px;color:#bbb;font-size:15px;line-height:1.8}
+.empty-state .icon{font-size:52px;margin-bottom:12px}
+.home-deco{text-align:center;font-size:40px;margin:16px 0 8px;pointer-events:none}
+.back{font-size:14px;color:#888;cursor:pointer;padding:8px 0;margin-bottom:16px;display:inline-block;transition:color .2s}
+.back:hover{color:#555}
+
+/* Opening line cards */
+.oc{background:#f8f4ee;border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer;border:1.5px solid transparent;transition:all .2s;position:relative}
+.oc:hover{border-color:#c8bcac}
+.oc-copied{border-color:#5b7a6e;background:#eef5f1}
+.oc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.oc-tag{font-size:11px;color:#8a7a6a;font-weight:600}
+.copy-badge{font-size:11px;color:#5b7a6e;background:#eef5f1;padding:3px 10px;border-radius:10px;cursor:pointer;transition:all .2s;flex-shrink:0;font-weight:600}
+.copy-badge:hover{background:#d5e4dc}
+.copy-badge-done{background:#d5e4dc;color:#4d6b5f}
+.oc-txt{font-size:15px;color:#3d3d3d;line-height:1.6;padding-right:4px}
+
+/* Bottom actions on opening page */
+.record-card{background:#f8f4ee;border-radius:12px;padding:14px 16px;margin-top:14px;border:1px solid #e0d4c2;text-align:center}
+.rc-title{font-size:14px;font-weight:600;color:#5b4a3a;margin-bottom:4px}
+.rc-desc{font-size:12px;color:#8a7a6a;line-height:1.7}
+
+/* Mood record */
+.mood-grid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 24px}
+.mood-item{width:56px;height:56px;border-radius:50%;border:2px solid #e0d8cc;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;transition:all .2s;background:#fefcf9}
+.mood-item:hover{border-color:#c8bcac;background:#f5efe6}
+.mood-sel{border-color:#5b7a6e;background:#eef5f1;transform:scale(1.1)}
+.record-note{margin:8px 0 4px}
+
+/* Share prompt after mood */
+.share-prompt{text-align:center;padding:16px 0 8px}
+.share-prompt .icon{font-size:36px;margin-bottom:8px}
+.share-prompt p{font-size:14px;color:#666;margin-bottom:16px;line-height:1.7}
+
+/* History page */
+.h-profile{text-align:center;padding:8px 0 20px;border-bottom:1px solid #f0ece6}
+.h-avatar{width:56px;height:56px;border-radius:50%;background:#e8e0d4;display:flex;align-items:center;justify-content:center;font-size:24px;color:#8a7a6a;margin:0 auto 8px;cursor:default}
+.h-name{font-size:20px;font-weight:700;color:#3d3d3d}
+.h-stats{font-size:13px;color:#aaa;margin-top:4px}
+.h-growth{font-size:32px;margin-top:6px}
+.h-section-title{font-size:13px;color:#999;margin:16px 0 8px;padding-top:4px}
+.h-item{display:flex;align-items:flex-start;padding:12px 0;border-bottom:1px solid #f5f0ea;gap:10px}
+.h-item:last-child{border-bottom:none}
+.h-date{font-size:12px;color:#aaa;white-space:nowrap;min-width:56px;padding-top:3px}
+.h-mood{font-size:18px;flex-shrink:0}
+.h-note{font-size:14px;color:#555;line-height:1.5;flex:1}
+.h-empty{text-align:center;padding:32px 0;color:#bbb;font-size:14px;line-height:1.8}
+.h-actions{display:flex;gap:10px;margin-top:20px}
+.h-actions .btn{flex:1;margin-top:0}
+
+/* Invite landing */
+.inv-card{text-align:center;border-radius:20px;padding:40px 24px}
+.inv-card .big-icon{font-size:52px;margin-bottom:16px}
+.inv-card h2{font-size:22px;color:#3d3d3d;margin-bottom:20px}
+.inv-card p{font-size:14px;color:#6a5a4a;line-height:2;margin:0 0 8px}
+
+/* Toast */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#3d3d3d;color:#fff;padding:12px 24px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:100}
+.toast.s{opacity:1}
+
+.cnt{font-size:14px;color:#999;text-align:center;margin-bottom:20px;padding-top:8px}
+
+@media(max-width:480px){.header{padding:36px 20px 24px}.header h1{font-size:32px}.card{padding:20px}.mood-item{width:50px;height:50px;font-size:22px}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="t"></div>
+
+<!-- ========== HOME ========== -->
+<div id="p-home" class="page">
+  <div class="header">
+    <h1>别走散</h1>
+    <p>别让重要的人慢慢消失在你的生活里</p>
+  </div>
+  <div class="container">
+    <div class="home-deco">🌱</div>
+    <div class="cnt" id="cnt">你还没有添加朋友</div>
+    <div id="list"></div>
+    <button class="btn btn-pri" onclick="showPage('p-add')">+ 添加一个重要的人</button>
+    <button class="btn btn-out" style="margin-top:12px" onclick="showInvFromHome()">收到朋友的想念？点这里</button>
+  </div>
+</div>
+
+<!-- ========== ADD FRIEND ========== -->
+<div id="p-add" class="page hide">
+  <div class="container" style="padding-top:24px">
+    <span class="back" onclick="goHome()">&larr; 返回</span>
+    <div class="card">
+      <h2>添加一个你不想走散的人</h2>
+      <label>朋友的昵称</label>
+      <input type="text" id="inpName" maxlength="20" placeholder="你平常怎么叫他？">
+      <div class="hint">用昵称，发消息更自然</div>
+      <label>你们是什么关系？</label>
+      <select id="inpRel">
+        <option>大学朋友</option>
+        <option>高中朋友</option>
+        <option>前同事</option>
+        <option>老同学</option>
+        <option>亲人</option>
+        <option>其他</option>
+      </select>
+      <label>你最想记住的一件事</label>
+      <textarea id="inpMem" placeholder="比如：一起在上海合租、一起熬夜考试"></textarea>
+      <label>多久联系一次？</label>
+      <select id="inpFreq">
+        <option value="每周">每周</option>
+        <option value="半个月" selected>半个月</option>
+        <option value="每月">每月</option>
+        <option value="每季度">每季度</option>
+      </select>
+      <button class="btn btn-pri" onclick="saveFriend()">生成开场白</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== OPENING LINES ========== -->
+<div id="p-open" class="page hide">
+  <div class="container" style="padding-top:24px">
+    <span class="back" onclick="goHome()">&larr; 返回</span>
+    <div class="card">
+      <h2 id="openTitle"></h2>
+      <div id="linesArea"></div>
+
+      <!-- Bottom actions -->
+      <div style="text-align:center;margin-top:12px">
+        <span id="regenBtn" onclick="regenLines()" style="font-size:13px;color:#b8b0a4;cursor:pointer">换一批</span>
+      </div>
+
+      <!-- Record motivation -->
+      <div class="record-card">
+        <div class="rc-title">✨ 联系完记得回来记录一下</div>
+        <div class="rc-desc">
+          每一次记录，都是友谊的见证。<br>
+          有些回忆，不记下来就真的慢慢忘了。
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn btn-pri btn-sm" onclick="confirmSend()" style="flex:1">好的，去发消息</button>
+        <button class="btn btn-out btn-sm" onclick="goHome()" style="flex:1">回首页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RECORD MOOD ========== -->
+<div id="p-record" class="page hide">
+  <div class="container" style="padding-top:24px">
+    <span class="back" onclick="goHome()">&larr; 返回</span>
+    <div class="card" style="text-align:center">
+      <h2 id="recordTitle"></h2>
+      <p style="font-size:14px;color:#888;margin-bottom:4px">今天联系了 <span id="recordName" style="color:#3d3d3d;font-weight:600"></span>，感觉怎么样？</p>
+
+      <div class="mood-grid" id="moodGrid">
+        <div class="mood-item" data-mood="😊" onclick="selectMood(this)">😊</div>
+        <div class="mood-item" data-mood="🥰" onclick="selectMood(this)">🥰</div>
+        <div class="mood-item" data-mood="🤗" onclick="selectMood(this)">🤗</div>
+        <div class="mood-item" data-mood="😌" onclick="selectMood(this)">😌</div>
+        <div class="mood-item" data-mood="😢" onclick="selectMood(this)">😢</div>
+      </div>
+
+      <div class="record-note">
+        <label>(可选) 写一句想记录的话</label>
+        <textarea id="recordNote" placeholder="比如：今天聊了最近的工作，感觉大家都不容易"></textarea>
+      </div>
+
+      <button class="btn btn-pri" id="saveMoodBtn" onclick="saveMood()">记录</button>
+
+      <!-- After recording -->
+      <div id="moodDone" class="hide">
+        <div style="padding:16px 0">
+          <div style="font-size:40px;margin-bottom:10px">✅</div>
+          <p style="font-size:15px;color:#5b7a6e;font-weight:600">已记录</p>
+        </div>
+
+        <div class="share-prompt" id="sharePrompt">
+          <p>
+            让 <span style="font-weight:600">TA</span> 也经常想想你<br>
+            <span style="font-size:12px;color:#b8b0a4">把这份想念告诉TA</span>
+          </p>
+          <button class="btn btn-out btn-sm" onclick="copyInvite()">分享给TA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== HISTORY ========== -->
+<div id="p-history" class="page hide">
+  <div class="container" style="padding-top:24px">
+    <span class="back" onclick="goHome()">&larr; 返回</span>
+    <div class="card">
+      <div id="historyHeader"></div>
+      <div id="historyTimeline"></div>
+      <div id="historyActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LATEST CONTACT ========== -->
+<div id="p-latest" class="page hide">
+  <div class="container" style="padding-top:24px">
+    <span class="back" onclick="goHome()">&larr; 返回</span>
+    <div class="card">
+      <div id="latestHeader"></div>
+      <div id="latestDetail"></div>
+      <div class="h-actions">
+        <button class="btn btn-pri" id="latestMsgBtn">发消息 →</button>
+        <button class="btn btn-sec" onclick="goHome()">回首页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== INVITE LANDING ========== -->
+<div id="p-inv" class="page hide">
+  <div class="container" style="padding-top:48px">
+    <div id="invContent"></div>
+  </div>
+</div>
+
+<script>
+var fs = JSON.parse(localStorage.getItem('fs') || '[]');
+var ci = -1;
+var selMood = '';
+
+// Migrate old data
+for (var i = 0; i < fs.length; i++) {
+  if (!fs[i].contacts) fs[i].contacts = [];
+}
+
+function copyTextToClipboard(text){
+  return new Promise(function(resolve,reject){
+    if (navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(resolve)["catch"](function(){fallbackCopy(text,resolve,reject)});
+    } else {
+      fallbackCopy(text,resolve,reject);
+    }
+  });
+}
+function fallbackCopy(text,resolve,reject){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.left='-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try{
+    if(document.execCommand('copy')){resolve()}else{reject()}
+  }catch(e){reject()}
+  document.body.removeChild(ta);
+}
+
+function $(id){return document.getElementById(id)}
+
+function growthStage(n){
+  if(n===0)return'🌱';
+  if(n===1)return'🌿';
+  if(n===2)return'🪴';
+  return'🌳';
+}
+
+function clearAllData(){
+  if(confirm('确定清除所有数据？')){
+    localStorage.removeItem('fs');
+    fs=[];
+    ren();
+    msg('已重置');
+  }
+}
+
+function goHome(){
+  showPage('p-home');
+  ren();
+}
+
+function showPage(id){
+  ['p-home','p-add','p-open','p-record','p-history','p-inv','p-latest'].forEach(function(p){$(p).className = (p===id?'page':'page hide')});
+  if (id==='p-home') ren();
+  if (id==='p-inv') showInvLanding();
+}
+
+function msg(s){var t=$('t');t.textContent=s;t.classList.add('s');setTimeout(function(){t.classList.remove('s')},2000)}
+
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// ===== RENDER HOME =====
+function ren(){
+  var el=$('list'),cnt=$('cnt');
+  if (fs.length===0) {
+    el.innerHTML='<div class="empty-state"><div class="icon">🌱</div>有没有一个很久没联系、<br>但你其实很想念的人？</div>';
+    cnt.textContent='你还没有添加朋友';
+    document.querySelector('.home-deco').style.display='none';
+    return;
+  }
+  document.querySelector('.home-deco').style.display='';
+  cnt.textContent='你已添加 '+fs.length+' 个重要的人';
+  var now=Date.now(),h='';
+  var fd={'每周':7,'半个月':15,'每月':30,'每季度':90};
+  for (var i=0;i<fs.length;i++) {
+    var f=fs[i],lc=f.lc||f.ca,ds=Math.floor((now-lc)/86400000),th=fd[f.fq]||30;
+    var cls,txt;
+    if (!f.lc) { cls='st-new'; txt='还没联系过'; }
+    else if (ds>th*2) { cls='st-bad'; txt=ds+'天没联系了'; }
+    else if (ds>th) { cls='st-warn'; txt=ds+'天没联系了'; }
+    else { cls='st-ok'; txt=ds+'天前联系过'; }
+
+    // Check if needs mood recording
+    var cont = f.contacts && f.contacts[f.contacts.length-1];
+    var needsMood = cont && !cont.mood && (Date.now() - cont.time < 86400000*3);
+
+    var actions = needsMood ? '<div class="f-actions"><span class="tag-remind" onclick="event.stopPropagation();openRecord('+i+')">记录一下 💛</span></div>' : '';
+    h += '<div class="f-item">';
+    h += '<div class="f-av" onclick="event.stopPropagation();deleteFriend('+i+')">'+esc(f.n.charAt(0))+'</div>';
+    h += '<div class="f-info" onclick="showHistory('+i+')"><div class="f-name">'+esc(f.n)+'</div><div class="f-meta">'+f.fq+'联系一次</div></div>';
+    h += actions;
+    h += '<div class="f-st '+cls+'" onclick="event.stopPropagation();showLatestContact('+i+')">'+txt+'</div>';
+    h += '</div>';
+  }
+  el.innerHTML=h;
+}
+
+// ===== ADD FRIEND =====
+function saveFriend(){
+  var n=$('inpName').value.trim();
+  if (!n){msg('请输入朋友的昵称');return}
+  fs.push({
+    n: n,
+    r: $('inpRel').value,
+    m: $('inpMem').value.trim()||'一起度过的时光',
+    fq: $('inpFreq').value,
+    ca: Date.now(),
+    lc: null,
+    contacts: []
+  });
+  localStorage.setItem('fs',JSON.stringify(fs));
+  ci=fs.length-1;
+  $('inpName').value='';$('inpMem').value='';
+  showOpen();
+}
+
+// ===== OPENING LINES =====
+function genLines(f){
+  var lines=[];
+
+  // 大大方方 — 直接说想念
+  lines.push({tag:'大大方方',t:[
+    f.n+'，好久没联系了，突然好想你啊。最近怎么样？',
+    '嘿 '+f.n+'，好久没聊了。你最近好吗？',
+    f.n+'，最近总是想起你。好久不见，过得怎么样？'
+  ]});
+
+  // 勾起回忆 — 具体场景触发
+  lines.push({tag:'勾起回忆',t:[
+    '今天忙完突然闲下来，想起以前'+f.m+'。好久没联系了，你最近怎么样？',
+    '刚翻到以前的照片，想到那时候'+f.m+'。时间过得好快，你还好吗？',
+    '今天不知怎么的，突然想起以前'+f.m+'。好久没见，最近咋样？'
+  ]});
+
+  // 简简单单 — 最随意
+  lines.push({tag:'简简单单',t:[
+    '在干嘛呢？突然发现好久没联系了。',
+    f.n+'！最近怎么样？突然想到你了。',
+    '嘿 '+f.n+'，好久不见。突然想你了。'
+  ]});
+
+  var res=[];
+  for (var i=0;i<lines.length;i++) {
+    var pick=lines[i].t[Math.floor(Math.random()*lines[i].t.length)];
+    res.push({tag:lines[i].tag,text:pick});
+  }
+  return res;
+}
+
+function showOpen(){
+  var f=fs[ci];if(!f)return;
+  $('openTitle').textContent='给 '+esc(f.n);
+  renderLines(f);
+  showPage('p-open');
+}
+
+function renderLines(f){
+  var ls=genLines(f),h='';
+  for (var i=0;i<ls.length;i++){
+    h += '<div class="oc">';
+    h += '<div class="oc-header"><div class="oc-tag">'+ls[i].tag+'</div><span class="copy-badge" onclick="copyLine('+i+')">复制</span></div>';
+    h += '<div class="oc-txt">'+esc(ls[i].text)+'</div>';
+    h += '</div>';
+  }
+  $('linesArea').innerHTML=h;
+  $('linesArea').dataset.lines=JSON.stringify(ls);
+  $('regenBtn').style.display='block';
+}
+
+function regenLines(){
+  var f=fs[ci];if(!f)return;
+  renderLines(f);
+}
+
+// ===== COPY =====
+function copyLine(idx){
+  var f=fs[ci];if(!f)return;
+  var ls=JSON.parse($('linesArea').dataset.lines||'[]');
+  if (!ls[idx])return;
+
+  var text=ls[idx].text;
+  copyTextToClipboard(text).then(function(){
+    // Mark as contacted
+    f.lc=Date.now();
+    f.contacts.push({time:Date.now()});
+    localStorage.setItem('fs',JSON.stringify(fs));
+
+    // Visual feedback
+    var cards=$('linesArea').querySelectorAll('.oc');
+    var badges=$('linesArea').querySelectorAll('.copy-badge');
+    cards[idx].classList.add('oc-copied');
+    badges[idx].textContent='已复制 ✓';
+    badges[idx].classList.add('copy-badge-done');
+    badges[idx].style.pointerEvents='none';
+    cards[idx].style.cursor='default';
+
+    msg('已复制 ✅ 去发给他');
+  })["catch"](function(){
+    msg('复制失败，请手动复制');
+  });
+}
+
+// ===== DELETE FRIEND =====
+function deleteFriend(i){
+  if(!fs[i])return;
+  if(confirm('确定删除 '+fs[i].n+' 吗？')){
+    fs.splice(i,1);
+    localStorage.setItem('fs',JSON.stringify(fs));
+    ren();
+    window.scrollTo(0,0);
+    msg('已删除');
+  }
+}
+
+function confirmSend(){
+  msg('记得多聊会儿哦 💛');
+}
+
+// ===== GO RECORD (from opening page) =====
+function goRecord(){
+  if (ci<0||!fs[ci]) return;
+  openRecord(ci);
+}
+
+// ===== RECORD MOOD =====
+function openRecord(i){
+  ci=i;
+  var f=fs[ci];if(!f)return;
+  selMood='';
+  $('recordTitle').textContent='记录这一刻';
+  $('recordName').textContent=f.n;
+  $('recordNote').value='';
+  $('saveMoodBtn').style.display='block';
+  $('moodDone').classList.add('hide');
+  var items=$('moodGrid').querySelectorAll('.mood-item');
+  for (var j=0;j<items.length;j++){items[j].classList.remove('mood-sel')}
+  showPage('p-record');
+}
+
+function selectMood(el){
+  var items=$('moodGrid').querySelectorAll('.mood-item');
+  for (var i=0;i<items.length;i++){items[i].classList.remove('mood-sel')}
+  el.classList.add('mood-sel');
+  selMood=el.dataset.mood;
+}
+
+function saveMood(){
+  if (!selMood){msg('请选一个感受');return}
+  var f=fs[ci];if(!f)return;
+  var cont = f.contacts && f.contacts[f.contacts.length-1];
+  if (cont && !cont.mood) {
+    cont.mood = selMood;
+    cont.note = $('recordNote').value.trim();
+    localStorage.setItem('fs',JSON.stringify(fs));
+  }
+
+  $('saveMoodBtn').style.display='none';
+  $('moodDone').classList.remove('hide');
+  $('sharePrompt').innerHTML='<p>让 <strong>'+esc(f.n)+'</strong> 也经常想想你<br><span style="font-size:12px;color:#b8b0a4">把这份想念告诉TA</span></p><button class="btn btn-out btn-sm" onclick="copyInvite()">分享给TA</button>';
+  msg('已记录 💛');
+}
+
+// ===== INVITE =====
+function copyInvite(){
+  var f=fs[ci];if(!f)return;
+  var link=window.location.href.split('?')[0].split('#')[0]+'?n='+encodeURIComponent(f.n);
+  copyTextToClipboard(link).then(function(){msg('链接已复制，快去发给他 💛')})["catch"](function(){msg('复制失败，请手动复制')});
+}
+
+// ===== FRIEND LANDING PAGE =====
+function showInvLanding(){
+  var p=new URLSearchParams(window.location.search);
+  var n=p.get('n');
+  if (!n){
+    $('invContent').innerHTML='<div class="card inv-card"><div class="big-icon">🌱</div><p style="color:#999">还没有收到想念。<br>等朋友发给你吧</p></div>';
+    return;
+  }
+  $('invContent').innerHTML='<div class="card inv-card"><div class="big-icon">💛</div><h2>'+esc(n)+' 不想和你走散</h2><p>TA 在想你。</p><p>如果你也想了 TA，<br>不妨也给 TA 发个消息。</p><p style="color:#aaa;margin-top:20px;font-size:13px">哪怕只是一句简单的问候</p></div>';
+}
+
+function openFriend(i){
+  ci=i;
+  showOpen();
+}
+
+// ===== HISTORY =====
+function showHistory(i){
+  ci=i;
+  renderHistory();
+  showPage('p-history');
+}
+
+function renderHistory(){
+  var f=fs[ci];if(!f)return;
+  // Header
+  var cnt=f.contacts?f.contacts.length:0;
+  var g=growthStage(cnt);
+  var h='<div class="h-profile">';
+  h+='<div class="h-avatar">'+esc(f.n.charAt(0))+'</div>';
+  h+='<div class="h-name">'+esc(f.n)+'</div>';
+  h+='<div class="h-stats">已联系 '+cnt+' 次';
+  if(f.lc) h+=' · 最近 '+Math.floor((Date.now()-f.lc)/86400000)+' 天前';
+  h+='</div>';
+  h+='<div class="h-growth">'+g+'</div>';
+  h+='</div>';
+  $('historyHeader').innerHTML=h;
+
+  // Timeline
+  var t='<div class="h-section-title">联系记录</div>';
+  if(!f.contacts||f.contacts.length===0){
+    t+='<div class="h-empty">还没有联系记录<br>快去打个招呼吧 🌱</div>';
+  } else {
+    for(var i=f.contacts.length-1;i>=0;i--){
+      var c=f.contacts[i];
+      var d=new Date(c.time);
+      var ds=d.getMonth()+1+'月'+d.getDate()+'日';
+      t+='<div class="h-item">';
+      t+='<div class="h-date">'+ds+'</div>';
+      t+='<div class="h-mood">'+(c.mood||'💬')+'</div>';
+      t+='<div class="h-note">'+(c.note||'聊了聊近况')+'</div>';
+      t+='</div>';
+    }
+  }
+  $('historyTimeline').innerHTML=t;
+
+  // Actions
+  $('historyActions').innerHTML='<div class="h-actions"><button class="btn btn-pri" onclick="openFriend('+ci+')">发消息 →</button></div>';
+}
+
+function showLatestContact(i){
+  ci=i;
+  var f=fs[ci];if(!f)return;
+  var cont=f.contacts&&f.contacts[f.contacts.length-1];
+
+  var h='<div class="h-profile">';
+  h+='<div class="h-avatar">'+esc(f.n.charAt(0))+'</div>';
+  h+='<div class="h-name">'+esc(f.n)+'</div>';
+  h+='</div>';
+  $('latestHeader').innerHTML=h;
+
+  if(cont){
+    var d=new Date(cont.time);
+    var detail='<div style="padding:20px 0;text-align:center">';
+    detail+='<div style="font-size:13px;color:#999;margin-bottom:12px">最近一次联系 · '+(d.getMonth()+1)+'月'+d.getDate()+'日</div>';
+    detail+='<div style="font-size:48px;margin-bottom:16px">'+(cont.mood||'💬')+'</div>';
+    if(cont.note) detail+='<div style="font-size:15px;color:#555;line-height:1.7">'+esc(cont.note)+'</div>';
+    detail+='</div>';
+    $('latestDetail').innerHTML=detail;
+  } else {
+    $('latestDetail').innerHTML='<div class="h-empty">还没有联系记录</div>';
+  }
+
+  $('latestMsgBtn').onclick=function(){openFriend(i)};
+  showPage('p-latest');
+}
+
+
+function showInvFromHome(){
+  var p=new URLSearchParams(window.location.search);
+  if (p.get('n')){
+    showPage('p-inv');
+  } else {
+    msg('还没有收到想念链接');
+  }
+}
+
+// ===== INIT =====
+(function init(){
+  var p=new URLSearchParams(window.location.search);
+  if (p.get('n')){
+    showPage('p-inv');
+  } else {
+    ren();
+  }
+})();
+</script>
+</body>
+</html>
